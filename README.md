@@ -7,18 +7,25 @@
 
 ## Team Details
 
-**Team Name:** <your team name>
+**Team Name:** <Code Alchemist>
 
-| S.No | Name | Registration Number | Branch | Year |
-|------|------|---------------------|--------|------|
-| 1 | <member 1 name> | <reg. no.> | <branch> | <year> |
-| 2 | <member 2 name> | <reg. no.> | <branch> | <year> |
+| S.No | Name          | Registration Number | Branch      | Year |
+|------|---------------|---------------------|-------------|------|
+| 1    | Ayush Kapoor  |         20264026    |  Electrical |First Year |
+| 2    | Aekansh Panda |         20262010    |  Civil      | First Year |
 
 ---
 
 ## Problem Understanding
 
-Hangars store a large number of parts, tools and equipment, and tracking them manually (on paper or in scattered spreadsheets) leads to missing items, duplicate orders and wasted time. Staff need one simple place to see what is available and to request what they need.
+The club can’t keep track of its components
+
+WHO FACES IT-  The club and its students The club lends out its parts, and students borrow them for their builds.
+
+WHAT GOES WRONG- No one knows what’s where Items go missing No live visibility Lack of accountability Out-of-sync records
+
+WHY IT - Parts get lost The club relies on manuals, disconnected methods (like paper logbooks, whiteboards, or scattered spreadsheets) to track shared assets. Because multiple people borrow and return items at different instances, the system quickly breaks down
+
 
 ## Proposed Solution
 
