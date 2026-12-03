@@ -1,0 +1,139 @@
+/* ---------- page background (same as admin) ---------- */
+body {
+    margin: 0;
+    min-height: 100vh;
+    text-align: center;
+    background-color: #f6ead2;
+    background-image:
+        repeating-linear-gradient(0deg,
+            rgba(160, 110, 60, 0.04) 0px,
+            rgba(160, 110, 60, 0.04) 1px,
+            transparent 1px,
+            transparent 6px),
+        linear-gradient(180deg, #faf1de, #f3e4c6);
+    background-attachment: fixed;
+    color: #3b2a1a;
+}
+
+/* ---------- "Signed in as ..." text ---------- */
+#welcome {
+    font-weight: 600;
+}
+
+/* ---------- all yellow buttons on this page ---------- */
+/* .card button = the "Add to Cart" buttons that user.js creates */
+#logoutBtn, #requestOrder, .card button {
+    background-color: rgb(219, 219, 11);
+    color: black;
+    border: 1px solid black;
+    border-radius: 10px;
+    height: 32px;
+    font-size: 16px;
+    padding: 5px 12px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: opacity 0.5s;
+}
+#logoutBtn:hover, #requestOrder:hover, .card button:hover {
+    opacity: 0.85;
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.15);
+}
+#logoutBtn:active, #requestOrder:active, .card button:active {
+    opacity: 0.5;
+}
+
+/* ---------- the box that holds all part cards ---------- */
+.cards {
+    display: flex;
+    flex-wrap: wrap;          /* cards go to the next line when the row is full */
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 20px;
+}
+
+/* ---------- one part card ---------- */
+.card {
+    width: 200px;
+    padding: 15px;
+    background-color: #fffaf0;
+    border: 1px solid #3b2a1a;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.card h3 {
+    margin: 5px 0;
+}
+
+/* ---------- quantity box inside each card ---------- */
+.card input {
+    width: 80px;
+    height: 26px;
+    padding: 2px 8px;
+    margin-bottom: 10px;
+    border: 1px solid black;
+    border-radius: 10px;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* ---------- cart box ---------- */
+#cart {
+    width: 320px;
+    margin: 20px auto 40px auto;  /* auto left/right = centred */
+    padding: 15px;
+    background-color: #fffaf0;
+    border: 1px solid #3b2a1a;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+#cartItems {
+    list-style: none;   /* removes the bullet dots */
+    padding: 0;
+}
+
+#homeBtn {
+    position: fixed;
+    top: 18px;
+    right: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: rgb(219, 219, 11);
+    color: black;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+#homeBtn:hover {
+    opacity: 0.85;
+}
+
+#searchBar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+#searchBox, #categoryFilter {
+    height: 32px;
+    padding: 2px 12px;
+    border: 1px solid black;
+    border-radius: 10px;
+    font-size: 15px;
+    background-color: #fffaf0;
+    color: #3b2a1a;
+}
+#searchBox {
+    width: 220px;
+}
+#categoryFilter {
+    cursor: pointer;
+}
+.cardCategory {
+    margin: 0;
+    font-size: 13px;
+    font-style: italic;
+    opacity: 0.75;
+}

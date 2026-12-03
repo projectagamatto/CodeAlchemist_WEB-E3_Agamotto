@@ -28,9 +28,12 @@ const cartItems=document.getElementById("cartItems");
 const requestBtn=document.getElementById("requestOrder");
 const welcome=document.getElementById("welcome");     //
 const logoutBtn=document.getElementById("logoutBtn"); // 
+const searchBox=document.getElementById("searchBox");
+const categoryFilter=document.getElementById("categoryFilter");
 
 let cart=[];
 let currentUser=null; //
+let allParts=[];
 
 
 // 
@@ -79,43 +82,29 @@ onSnapshot(colRef,
 
         }
 
-        cardBox.innerHTML="";
+       allParts=parts;
+       showParts();
 
-        for (let i=0;i<parts.length;i++)
+       onSnapshot(colRef,
+    function(snapshot)
+    {
+        let parts=[];
+        for(let i=0;i<snapshot.docs.length;i++)
         {
-            const part=parts[i];
-
-            const card=document.createElement("div");
-            card.className="card";
-
-            const title=document.createElement("h3");
-            title.textContent=part.Name;
-
-            const stock=document.createElement("p");
-            stock.textContent=part.Stock+" in stock";
-
-            const qtyBox=document.createElement("input");
-            qtyBox.placeholder="Ex: 10";
-            qtyBox.type="number";
-            qtyBox.min=0;
-
-            const addBtn=document.createElement("button");
-            addBtn.textContent="Add to Cart";
-
-            addBtn.onclick=function()
-            {
-                addToCart(part,qtyBox);
-            }
-
-            
-            card.appendChild(title);
-            card.appendChild(stock);
-            card.appendChild(qtyBox);
-            card.appendChild(addBtn);
-            cardBox.appendChild(card);
+            const doc=snapshot.docs[i];
+            const item=doc.data();
+            item.id=doc.id;
+            parts.push(item);
 
         }
-    },
+
+        allParts=parts;
+        showParts();
+    }
+)
+},
+
+
 
     function(error)
     {
@@ -123,6 +112,78 @@ onSnapshot(colRef,
     }
 
 );
+
+searchBox.oninput=showParts;
+categoryFilter.onchange=showParts;
+
+function showParts()
+{
+    const searchText=searchBox.value.trim().toLowerCase();
+    const chosenCategory=categoryFilter.value;
+
+    cardBox.innerHTML="";
+    let shown=0;
+
+    for (let i=0;i<allParts.length;i++)
+    {
+        const part=allParts[i];
+
+        // skip if the name doesn't contain the search text
+        if(!String(part.Name).toLowerCase().includes(searchText))
+        {
+            continue;
+        }
+
+        // skip if a category is chosen and it doesn't match
+        if(chosenCategory!=="All" && part.Category!==chosenCategory)
+        {
+            continue;
+        }
+
+        shown=shown+1;
+
+        const card=document.createElement("div");
+        card.className="card";
+
+        const title=document.createElement("h3");
+        title.textContent=part.Name;
+
+        const stock=document.createElement("p");
+        stock.textContent=part.Stock+" in stock";
+
+        const qtyBox=document.createElement("input");
+        qtyBox.placeholder="Ex: 10";
+        qtyBox.type="number";
+        qtyBox.min=0;
+
+        const addBtn=document.createElement("button");
+        addBtn.textContent="Add to Cart";
+        addBtn.onclick=function()
+        {
+            addToCart(part,qtyBox);
+        }
+
+        card.appendChild(title);
+
+        if(part.Category)
+        {
+            const cat=document.createElement("p");
+            cat.className="cardCategory";
+            cat.textContent=part.Category;
+            card.appendChild(cat);
+        }
+
+        card.appendChild(stock);
+        card.appendChild(qtyBox);
+        card.appendChild(addBtn);
+        cardBox.appendChild(card);
+    }
+
+    if(shown===0)
+    {
+        cardBox.textContent="No parts found";
+    }
+}
 
 function showMsg(text,colour)
 {
