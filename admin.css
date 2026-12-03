@@ -1,0 +1,60 @@
+body {
+    text-align: center;
+}
+#addItem{
+  background-color: rgb(219, 219, 11);
+  color: black;
+  border: 1px solid black;
+  border-radius: 10px;
+  height: 32px;
+  font-weight: lighter;
+  font-size: 10px;
+  margin-left: 10px;
+  font-size: 16px;
+  padding:2px ;
+  cursor: pointer;
+  transition: opacity 0.5s;
+  padding-bottom: 20px 10px 200px;
+}
+#addItem:hover{
+  opacity: 0.85;
+  box-shadow: 5px 5px 10px rgba(0,0,0,0.15);
+}
+#addItem:active{
+  opacity: 0.5;
+}
+#deleteBtn{ background-color: rgb(219, 219, 11);
+  color: black;
+  border: 1px solid black;
+  border-radius: 10px;
+  height: 32px;
+  font-weight: lighter;
+  font-size: 15px;
+  margin-left: 10px;
+  font-size: 16px;
+  padding:5px ;
+  cursor: pointer;
+  transition: opacity 0.5s;
+  padding-bottom: 20px 10px 200px;
+}
+#deleteBtn:hover{
+  opacity: 0.85;
+  box-shadow: 5px 5px 10px rgba(0,0,0,0.15);
+}
+#delete:active{
+  opacity: 0.5;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f6ead2;
+    background-image:
+        repeating-linear-gradient(0deg,
+            rgba(160, 110, 60, 0.04) 0px,
+            rgba(160, 110, 60, 0.04) 1px,
+            transparent 1px,
+            transparent 6px),
+        linear-gradient(180deg, #faf1de, #f3e4c6);
+    background-attachment: fixed;
+    color: #3b2a1a;
+}
