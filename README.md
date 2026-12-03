@@ -40,6 +40,15 @@ The interface is kept clean and easy on the eyes, with a soft off-white theme, c
 
 ---
 
-## Tech Stack
-
-HTML5, CSS3 and JavaScript (ES modules). No external libraries, APIs or datasets.
+## 🛠️ 4. Tech Stack, Libraries, APIs & Datasets
+ 
+| Category | Details |
+|---|---|
+| **Frontend** | HTML5, CSS3, Vanilla JavaScript (ES Modules) |
+| **Authentication** | Firebase Authentication (Google provider) |
+| **Database** | Cloud Firestore (NoSQL, real-time) |
+| **Libraries / SDKs** | `firebase-app`, `firebase-auth`, `firebase-firestore` (Firebase JS SDK v13.4.0 from the Google CDN, so no `npm install` needed) |
+| **APIs** | Firebase Authentication API (Google OAuth), Cloud Firestore API (listeners, queries, writes, server timestamps) |
+| **Datasets** | None. No ML model or external dataset is used |
+| **Version Control** | Git & GitHub |
+| **Tools** | VS Code, Live Server |

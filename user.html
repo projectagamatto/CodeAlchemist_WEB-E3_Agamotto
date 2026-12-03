@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <link rel="stylesheet" href="user.css">
         <meta charset="UTF-8">
         <title>Aero Club Inventory Tracker: User Panel</title>
     </head>
@@ -13,6 +14,17 @@
         <button id="logoutBtn">Log out</button>
 
         <h2>Parts Available</h2>
+        <div id="searchBar">
+    <input type="text" id="searchBox" placeholder="Search parts...">
+    <select id="categoryFilter">
+        <option value="All">All categories</option>
+        <option value="Motors">Motors</option>
+        <option value="ESCs">ESCs</option>
+        <option value="Servos">Servos</option>
+        <option value="Propellers">Propellers</option>
+        <option value="Batteries">Batteries</option>
+    </select>
+</div>
         <div class="cards" id="cardBox"></div>
 
         <p id="errormsg"></p>
@@ -22,6 +34,15 @@
             <ul id="cartItems"></ul>
             <button id="requestOrder">Request Items</button>
         </div>
+
+        <a href="login.html" id="homeBtn">
+    <svg viewBox="0 0 100 100" width="30" height="30">
+        <path d="M8 52 L50 16 L92 52" fill="none" stroke="black" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="66" y="12" width="12" height="26" fill="black"/>
+        <path d="M50 30 L82 57 V90 H60 V66 H40 V90 H18 V57 Z" fill="black" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+    Back to Home Page
+</a>
 
         <script type="module" src="user.js"></script>
     </body>

@@ -11,7 +11,7 @@ const firebaseConfig =
   appId: "1:378307563623:web:018cb77c0153233b9404c2"
 };
 
-// put the admin's Google email here (must be the SAME as in admin.js)
+// 
 const ADMIN_EMAIL = "projectagamatto@gmail.com";
 
 const app = initializeApp(firebaseConfig);
@@ -32,16 +32,16 @@ loginBtn.onclick = function ()
     });
 };
 
-// runs when the page loads AND whenever someone signs in or out
+// 
 onAuthStateChanged(auth,
     function (user)
     {
         if (user === null)
         {
-            return; // not signed in: stay on this page and show the button
+            return; 
         }
 
-        // signed in: send admin to admin panel, everyone else to user panel
+        
         if (user.email === ADMIN_EMAIL)
         {
             window.location.href = "admin.html";

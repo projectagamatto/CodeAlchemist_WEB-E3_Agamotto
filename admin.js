@@ -109,6 +109,7 @@ function startListeners()
 
                 const approveBtn = document.createElement("button");
                 approveBtn.textContent = "Approve";
+                approveBtn.className = "approveBtn";
                 approveBtn.onclick = function ()
                 {
                     approveRequest(reqId, req);
@@ -116,6 +117,7 @@ function startListeners()
 
                 const rejectBtn = document.createElement("button");
                 rejectBtn.textContent = "Reject";
+                rejectBtn.className = "rejectBtn";
                 rejectBtn.onclick = function ()
                 {
                     updateDoc(doc(db, "requests", reqId), { status: "rejected" })
@@ -156,6 +158,7 @@ function startListeners()
 
                 const returnBtn = document.createElement("button");
                 returnBtn.textContent = "Mark returned";
+                returnBtn.className = "returnBtn";  
                 returnBtn.onclick = function ()
                 {
                     returnRequest(reqId, req, damagedBox.checked);
