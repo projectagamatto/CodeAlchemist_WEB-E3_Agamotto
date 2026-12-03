@@ -63,7 +63,14 @@ Borrow & Return, Shared Data, search by name, add, delete and list parts.
 Bonus: Login & Roles.
 Search Filter
 
-## The Twist
-Marks Dates and highlights over due
+## 6.The Twist
+Marks Dates and highlights over due Displays it in the adamin Panel
 
-## Deployed The Web Page To the Public Server Using GitHub
+## 7. Deployed The Web Page To the Public Server Using GitHub
+https://projectagamatto.github.io/CodeAlchemist_WEB-E3_Agamotto/login.html
+
+## 8. Future Improvements
+
+Providing a more user friendly layout.
+Filtering out mnnit students using email verification
+User Focused cards which display there past transactions 
