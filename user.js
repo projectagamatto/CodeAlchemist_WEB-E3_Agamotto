@@ -29,7 +29,6 @@ const requestBtn=document.getElementById("requestOrder");
 const welcome=document.getElementById("welcome");     //
 const logoutBtn=document.getElementById("logoutBtn"); // 
 const searchBox=document.getElementById("searchBox");
-const categoryFilter=document.getElementById("categoryFilter");
 
 let cart=[];
 let currentUser=null; //
@@ -114,12 +113,11 @@ onSnapshot(colRef,
 );
 
 searchBox.oninput=showParts;
-categoryFilter.onchange=showParts;
 
 function showParts()
 {
     const searchText=searchBox.value.trim().toLowerCase();
-    const chosenCategory=categoryFilter.value;
+    
 
     cardBox.innerHTML="";
     let shown=0;
@@ -134,11 +132,6 @@ function showParts()
             continue;
         }
 
-        // skip if a category is chosen and it doesn't match
-        if(chosenCategory!=="All" && part.Category!==chosenCategory)
-        {
-            continue;
-        }
 
         shown=shown+1;
 

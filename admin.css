@@ -136,3 +136,18 @@ body {
 #logoutBtn:active {
     opacity: 0.5;
 }
+
+.overdue {
+    color: #b3261e;
+    font-weight: 600;
+}
+#overdueList li {
+    color: #b3261e;
+}
+.dueBox {
+    height: 28px;
+    padding: 2px 8px;
+    border: 1px solid #12352b;
+    border-radius: 10px;
+    font-size: 14px;
+}
