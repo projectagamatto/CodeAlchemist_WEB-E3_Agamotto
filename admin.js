@@ -68,7 +68,7 @@ function (event)
 
     addDoc(colRef,
         {
-            Name: addparts.itemname.value,
+            Name: addparts.itemName.value,
             Stock: Number(addparts.itemQuantity.value),
             LastStocked: serverTimestamp()
         }
@@ -172,11 +172,11 @@ function approveRequest(reqId, req)
         return;
     }
 
-    // Stock goes down
+    
     updateDoc(doc(db, "parts", req.partId), { Stock: increment(-req.qty) })
     .catch(function (err) { showAdminMsg(err.message, "red"); });
 
-    // Request becomes approved
+    
     updateDoc(doc(db, "requests", reqId), { status: "approved", approvedAt: serverTimestamp() })
     .catch(function (err) { showAdminMsg(err.message, "red"); });
 
@@ -184,7 +184,6 @@ function approveRequest(reqId, req)
 }
 
 
-// ---------------- 5. Borrowed (approved) + Return ----------------
 const approvedQuery = query(requestRef, where("status", "==", "approved"));
 
 onSnapshot(approvedQuery,
@@ -227,7 +226,6 @@ onSnapshot(approvedQuery,
 
 function returnRequest(reqId, req, damaged)
 {
-    // Only put stock back if the part is NOT damaged
     if (!damaged)
     {
         updateDoc(doc(db, "parts", req.partId), { Stock: increment(req.qty) })

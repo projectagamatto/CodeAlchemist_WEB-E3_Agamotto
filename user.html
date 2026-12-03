@@ -2,27 +2,26 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>
-            Aero Club Inventory Tracker: User Panel
-        </title>
+        <title>Aero Club Inventory Tracker: User Panel</title>
     </head>
 
     <body>
         <h1>MNNIT</h1>
         <h1>Aero Club Inventory Tracker</h1>
 
+        <input type="text" id="userName" placeholder="Your name">
+
         <h2>Parts Available</h2>
+        <div class="cards" id="cardBox"></div>
 
-        <div class="cards" id="cardsBox"></div>
+        <p id="errormsg"></p>
 
-        <p id="errorMsg"></p>
-
-        <div id="carts">
+        <div id="cart">
             <h2>Your Cart</h2>
             <ul id="cartItems"></ul>
             <button id="requestOrder">Request Items</button>
         </div>
 
-        <script src="user.js"></script>
+        <script type="module" src="user.js"></script>
     </body>
 </html>
