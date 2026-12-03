@@ -1,1 +1,45 @@
 # CodeAlchemist_WEB-E3_Agamotto
+# Hangar Inventory Tracker
+
+**PS Code:** WEB-E3
+
+---
+
+## Team Details
+
+**Team Name:** <Code Alchemist>
+
+| S.No | Name          | Registration Number | Branch      | Year |
+|------|---------------|---------------------|-------------|------|
+| 1    | Ayush Kapoor  |         20264026    |  Electrical |First Year |
+| 2    | Aekansh Panda |         20262010    |  Civil      | First Year |
+
+---
+
+## Problem Understanding
+
+The club can’t keep track of its components
+
+WHO FACES IT-  The club and its students The club lends out its parts, and students borrow them for their builds.
+
+WHAT GOES WRONG- No one knows what’s where Items go missing No live visibility Lack of accountability Out-of-sync records
+
+WHY IT - Parts get lost The club relies on manuals, disconnected methods (like paper logbooks, whiteboards, or scattered spreadsheets) to track shared assets. Because multiple people borrow and return items at different instances, the system quickly breaks down
+
+
+## Proposed Solution
+
+Hangar Inventory Tracker is a web application that lets a user:
+
+- Enter their name and get a personalised session
+- Browse hangar inventory items as cards with images
+- Add items to a cart
+- View the cart and send an item request with a single click
+
+The interface is kept clean and easy on the eyes, with a soft off-white theme, clear buttons and hover effects on item images.
+
+---
+
+## Tech Stack
+
+HTML5, CSS3 and JavaScript (ES modules). No external libraries, APIs or datasets.
