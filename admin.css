@@ -58,3 +58,38 @@ body {
     background-attachment: fixed;
     color: #3b2a1a;
 }
+#choicePanel {
+  position: fixed;
+  top: 18px;
+  right: 24px;
+  padding: 10px 18px;
+  background-color: rgb(219, 219, 11);
+  color: black;
+  border: none;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+  margin-right: 40px;
+}
+#homeBtn {
+    position: fixed;
+    top: 18px;
+    right: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: rgb(219, 219, 11);
+    color: black;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+#homeBtn:hover {
+    opacity: 0.85;
+}
