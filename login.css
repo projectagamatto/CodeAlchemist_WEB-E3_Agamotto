@@ -41,3 +41,11 @@ body {
 #loginMsg {
     margin-top: 15px;
 }
+.img{
+    transition:0.5s;
+  margin-top: 10px;
+}
+.img:hover {
+   transform: scale(1.1);
+margin: 0px;
+}

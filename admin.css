@@ -136,3 +136,11 @@ body {
 #logoutBtn:active {
     opacity: 0.5;
 }
+.img{
+    transition:0.5s;
+  margin-top: 10px;
+}
+.img:hover {
+   transform: scale(1.1);
+margin: 0px;
+}
