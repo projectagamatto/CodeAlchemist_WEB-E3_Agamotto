@@ -2,9 +2,9 @@ body {
     text-align: center;
 }
 #addItem{
-  background-color: rgb(219, 219, 11);
+  background-color: #e8b84a;
   color: black;
-  border: 1px solid black;
+  border: 1px solid #12352b;
   border-radius: 10px;
   height: 32px;
   font-weight: lighter;
@@ -23,9 +23,9 @@ body {
 #addItem:active{
   opacity: 0.5;
 }
-#deleteBtn{ background-color: rgb(219, 219, 11);
+#deleteBtn{ background-color: #e8b84a;
   color: black;
-  border: 1px solid black;
+  border: 1px solid #12352b;
   border-radius: 10px;
   height: 32px;
   font-weight: lighter;
@@ -47,23 +47,23 @@ body {
 body {
     margin: 0;
     min-height: 100vh;
-    background-color: #f6ead2;
+    background-color: #f5f1e6;
     background-image:
         repeating-linear-gradient(0deg,
-            rgba(160, 110, 60, 0.04) 0px,
-            rgba(160, 110, 60, 0.04) 1px,
+            rgba(18, 53, 43, 0.04) 0px,
+            rgba(18, 53, 43, 0.04) 1px,
             transparent 1px,
             transparent 6px),
-        linear-gradient(180deg, #faf1de, #f3e4c6);
+        linear-gradient(180deg, #f8f5ec, #efe9da);
     background-attachment: fixed;
-    color: #3b2a1a;
+    color: #12352b;
 }
 #choicePanel {
   position: fixed;
   top: 18px;
   right: 24px;
   padding: 10px 18px;
-  background-color: rgb(219, 219, 11);
+  background-color: #e8b84a;
   color: black;
   border: none;
   border-radius: 20px;
@@ -82,7 +82,7 @@ body {
     align-items: center;
     gap: 8px;
     padding: 8px 16px;
-    background-color: rgb(219, 219, 11);
+    background-color: #e8b84a;
     color: black;
     border-radius: 20px;
     text-decoration: none;
@@ -95,9 +95,9 @@ body {
 }
 
 .approveBtn, .rejectBtn, .returnBtn {
-  background-color: rgb(219, 219, 11);
+  background-color: #e8b84a;
   color: black;
-  border: 1px solid black;
+  border: 1px solid #12352b;
   border-radius: 10px;
   height: 32px;
   font-size: 16px;
@@ -120,7 +120,7 @@ body {
     bottom: 24px;
     right: 24px;
     padding: 8px 16px;
-    background-color: rgb(219, 219, 11);
+    background-color: #e8b84a;
     color: black;
     border: none;
     border-radius: 20px;
