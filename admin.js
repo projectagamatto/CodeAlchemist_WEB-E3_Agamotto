@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getFirestore, collection, onSnapshot, addDoc, deleteDoc, doc, query, where, orderBy, serverTimestamp, updateDoc, increment } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"; // ★ NEW
 
 const firebaseConfig =
 {
@@ -11,11 +12,14 @@ const firebaseConfig =
   appId: "1:378307563623:web:018cb77c0153233b9404c2"
 };
 
+const ADMIN_EMAIL = "projectagamatto@gmail.com"; 
+
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);//
 
-const colRef = collection(db, "parts");        
-const requestRef = collection(db, "requests");  
+const colRef = collection(db, "parts");
+const requestRef = collection(db, "requests");
 
 // Page elements (ids from admin.html)
 const addparts     = document.getElementById("itemForm");
@@ -24,8 +28,33 @@ const partsList    = document.getElementById("partsList");
 const pendingList  = document.getElementById("pendingList");
 const approvedList = document.getElementById("approvedList");
 const adminMsg     = document.getElementById("adminMsg");
+const logoutBtn    = document.getElementById("logoutBtn"); //
 
-let allParts = [];   
+let allParts = [];
+
+// 
+document.body.style.display = "none";
+
+// 
+onAuthStateChanged(auth,
+    function (user)
+    {
+        if (user === null || user.email !== ADMIN_EMAIL)
+        {
+            window.location.href = "login.html"; 
+            return;
+        }
+
+        document.body.style.display = "block"; 
+        startListeners();   
+    }                   
+);
+
+// 
+logoutBtn.onclick = function ()
+{
+    signOut(auth); // 
+};
 
 function showAdminMsg(text, colour)
 {
@@ -33,35 +62,120 @@ function showAdminMsg(text, colour)
     adminMsg.style.color = colour;
 }
 
-onSnapshot(colRef,
-    function (snapshot)
-    {
-        let parts = [];
-        for (let i = 0; i < snapshot.docs.length; i++)
+// 
+function startListeners()
+{
+    onSnapshot(colRef,
+        function (snapshot)
         {
-            const d = snapshot.docs[i];
-            const item = d.data();
-            item.id = d.id;
-            parts.push(item);
-        }
-        allParts = parts;
+            let parts = [];
+            for (let i = 0; i < snapshot.docs.length; i++)
+            {
+                const d = snapshot.docs[i];
+                const item = d.data();
+                item.id = d.id;
+                parts.push(item);
+            }
+            allParts = parts;
 
-        partsList.innerHTML = "";
-        for (let i = 0; i < parts.length; i++)
+            partsList.innerHTML = "";
+            for (let i = 0; i < parts.length; i++)
+            {
+                const li = document.createElement("li");
+                li.textContent = parts[i].Name + " - " + parts[i].Stock + " in stock (id: " + parts[i].id + ")";
+                partsList.appendChild(li);
+            }
+        },
+        function (error)
         {
-            const li = document.createElement("li");
-            li.textContent = parts[i].Name + " - " + parts[i].Stock + " in stock (id: " + parts[i].id + ")";
-            partsList.appendChild(li);
+            console.log(error.message);
         }
-    },
-    function (error)
-    {
-        console.log(error.message);
-    }
-);
+    );
 
+    const pendingQuery = query(requestRef, where("status", "==", "pending"), orderBy("createdAt"));
 
-addparts.onsubmit = 
+    onSnapshot(pendingQuery,
+        function (snapshot)
+        {
+            pendingList.innerHTML = "";
+
+            for (let i = 0; i < snapshot.docs.length; i++)
+            {
+                const reqId = snapshot.docs[i].id;
+                const req = snapshot.docs[i].data();
+
+                const li = document.createElement("li");
+                li.textContent = req.studentName + " wants " + req.qty + " x " + req.partName + "  ";
+
+                const approveBtn = document.createElement("button");
+                approveBtn.textContent = "Approve";
+                approveBtn.onclick = function ()
+                {
+                    approveRequest(reqId, req);
+                };
+
+                const rejectBtn = document.createElement("button");
+                rejectBtn.textContent = "Reject";
+                rejectBtn.onclick = function ()
+                {
+                    updateDoc(doc(db, "requests", reqId), { status: "rejected" })
+                    .catch(function (err) { showAdminMsg(err.message, "red"); });
+                };
+
+                li.appendChild(approveBtn);
+                li.appendChild(rejectBtn);
+                pendingList.appendChild(li);
+            }
+        },
+        function (error)
+        {
+            console.log(error.message);
+        }
+    );
+
+    const approvedQuery = query(requestRef, where("status", "==", "approved"));
+
+    onSnapshot(approvedQuery,
+        function (snapshot)
+        {
+            approvedList.innerHTML = "";
+
+            for (let i = 0; i < snapshot.docs.length; i++)
+            {
+                const reqId = snapshot.docs[i].id;
+                const req = snapshot.docs[i].data();
+
+                const li = document.createElement("li");
+                li.textContent = req.studentName + " has " + req.qty + " x " + req.partName + "  ";
+
+                const damagedBox = document.createElement("input");
+                damagedBox.type = "checkbox";
+
+                const damagedLabel = document.createElement("span");
+                damagedLabel.textContent = " damaged ";
+
+                const returnBtn = document.createElement("button");
+                returnBtn.textContent = "Mark returned";
+                returnBtn.onclick = function ()
+                {
+                    returnRequest(reqId, req, damagedBox.checked);
+                };
+
+                li.appendChild(damagedBox);
+                li.appendChild(damagedLabel);
+                li.appendChild(returnBtn);
+                approvedList.appendChild(li);
+            }
+        },
+        function (error)
+        {
+            console.log(error.message);
+        }
+    );
+}
+// 
+
+addparts.onsubmit =
 function (event)
 {
     event.preventDefault();
@@ -84,8 +198,7 @@ function (event)
     });
 };
 
-
-delparts.onsubmit = 
+delparts.onsubmit =
 function (event)
 {
     event.preventDefault();
@@ -103,7 +216,6 @@ function (event)
     });
 };
 
-
 function findPart(id)
 {
     for (let i = 0; i < allParts.length; i++)
@@ -115,47 +227,6 @@ function findPart(id)
     }
     return null;
 }
-
-const pendingQuery = query(requestRef, where("status", "==", "pending"), orderBy("createdAt"));
-
-onSnapshot(pendingQuery,
-    function (snapshot)
-    {
-        pendingList.innerHTML = "";
-
-        for (let i = 0; i < snapshot.docs.length; i++)
-        {
-            const reqId = snapshot.docs[i].id;
-            const req = snapshot.docs[i].data();
-
-            const li = document.createElement("li");
-            li.textContent = req.studentName + " wants " + req.qty + " x " + req.partName + "  ";
-
-            const approveBtn = document.createElement("button");
-            approveBtn.textContent = "Approve";
-            approveBtn.onclick = function ()
-            {
-                approveRequest(reqId, req);
-            };
-
-            const rejectBtn = document.createElement("button");
-            rejectBtn.textContent = "Reject";
-            rejectBtn.onclick = function ()
-            {
-                updateDoc(doc(db, "requests", reqId), { status: "rejected" })
-                .catch(function (err) { showAdminMsg(err.message, "red"); });
-            };
-
-            li.appendChild(approveBtn);
-            li.appendChild(rejectBtn);
-            pendingList.appendChild(li);
-        }
-    },
-    function (error)
-    {
-        console.log(error.message); 
-    }
-);
 
 function approveRequest(reqId, req)
 {
@@ -172,57 +243,14 @@ function approveRequest(reqId, req)
         return;
     }
 
-    
     updateDoc(doc(db, "parts", req.partId), { Stock: increment(-req.qty) })
     .catch(function (err) { showAdminMsg(err.message, "red"); });
 
-    
     updateDoc(doc(db, "requests", reqId), { status: "approved", approvedAt: serverTimestamp() })
     .catch(function (err) { showAdminMsg(err.message, "red"); });
 
     showAdminMsg("Approved " + req.qty + " x " + req.partName + " for " + req.studentName, "green");
 }
-
-
-const approvedQuery = query(requestRef, where("status", "==", "approved"));
-
-onSnapshot(approvedQuery,
-    function (snapshot)
-    {
-        approvedList.innerHTML = "";
-
-        for (let i = 0; i < snapshot.docs.length; i++)
-        {
-            const reqId = snapshot.docs[i].id;
-            const req = snapshot.docs[i].data();
-
-            const li = document.createElement("li");
-            li.textContent = req.studentName + " has " + req.qty + " x " + req.partName + "  ";
-
-            const damagedBox = document.createElement("input");
-            damagedBox.type = "checkbox";
-
-            const damagedLabel = document.createElement("span");
-            damagedLabel.textContent = " damaged ";
-
-            const returnBtn = document.createElement("button");
-            returnBtn.textContent = "Mark returned";
-            returnBtn.onclick = function ()
-            {
-                returnRequest(reqId, req, damagedBox.checked);
-            };
-
-            li.appendChild(damagedBox);
-            li.appendChild(damagedLabel);
-            li.appendChild(returnBtn);
-            approvedList.appendChild(li);
-        }
-    },
-    function (error)
-    {
-        console.log(error.message);
-    }
-);
 
 function returnRequest(reqId, req, damaged)
 {

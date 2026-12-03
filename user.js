@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getFirestore, collection, onSnapshot, addDoc, deleteDoc, doc, query, where, orderBy, serverTimestamp, updateDoc, increment } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"; // ★ NEW
 
 const firebaseConfig =
 {
@@ -14,18 +15,55 @@ const firebaseConfig =
 
 const app=initializeApp(firebaseConfig);
 const db=getFirestore();
+const auth=getAuth(app); // 
 
 const colRef=collection(db,"parts");
-const requestRef=collection(db,"requests");//for now request is not a collection but firebase will make it as soon as we add a document to it
+const requestRef=collection(db,"requests");
 
-const userName=document.getElementById("userName");
+//
 const cardBox=document.getElementById("cardBox");
 const errormsg=document.getElementById("errormsg");
 const cartBox=document.getElementById("cart");
 const cartItems=document.getElementById("cartItems");
 const requestBtn=document.getElementById("requestOrder");
+const welcome=document.getElementById("welcome");     //
+const logoutBtn=document.getElementById("logoutBtn"); // 
 
 let cart=[];
+let currentUser=null; //
+
+
+// 
+onAuthStateChanged(auth,
+    function(user)
+    {
+        if(user===null)
+        {
+            window.location.href="login.html";//
+            
+            return;
+        }
+
+        currentUser=user;
+        welcome.textContent="Signed in as "+getName();
+    }
+);
+
+// 
+function getName()
+{
+    if(currentUser.displayName)
+    {
+        return currentUser.displayName;
+    }
+    return currentUser.email;
+}
+
+// 
+logoutBtn.onclick=function()
+{
+    signOut(auth);
+}
 
 
 onSnapshot(colRef,
@@ -41,27 +79,27 @@ onSnapshot(colRef,
 
         }
 
-        cardBox.innerHTML="";//clear the cardBox before adding new cards
+        cardBox.innerHTML="";
 
         for (let i=0;i<parts.length;i++)
         {
             const part=parts[i];
 
-            const card=document.createElement("div");//makes a div with "cards" class in html
+            const card=document.createElement("div");
             card.className="card";
 
-            const title=document.createElement("h3");//add a part name to the card
+            const title=document.createElement("h3");
             title.textContent=part.Name;
-            
-            const stock=document.createElement("p");//display how many is in stock
+
+            const stock=document.createElement("p");
             stock.textContent=part.Stock+" in stock";
 
-            const qtyBox=document.createElement("input");//makes an input box for the user to enter the quantity they want to add to cart
+            const qtyBox=document.createElement("input");
             qtyBox.placeholder="Ex: 10";
             qtyBox.type="number";
             qtyBox.min=0;
 
-            const addBtn=document.createElement("button");//makes a button for the user to add the part to the cart
+            const addBtn=document.createElement("button");
             addBtn.textContent="Add to Cart";
 
             addBtn.onclick=function()
@@ -69,12 +107,12 @@ onSnapshot(colRef,
                 addToCart(part,qtyBox);
             }
 
-            //appendChild puts all the elements into the card div
+            
             card.appendChild(title);
             card.appendChild(stock);
             card.appendChild(qtyBox);
             card.appendChild(addBtn);
-            cardBox.appendChild(card);//append the card to the cardBox div  
+            cardBox.appendChild(card);
 
         }
     },
@@ -94,7 +132,7 @@ function showMsg(text,colour)
 
 function addToCart(part,qtyBox)
 {
-    const qty=Number(qtyBox.value);//get the value of the input box and convert it to a number
+    const qty=Number(qtyBox.value);//
 
     if(!Number.isInteger(qty) || qty<=0)
     {
@@ -118,15 +156,15 @@ function addToCart(part,qtyBox)
         return;
     }
 
-    cart.push({ id: part.id, name: part.Name, qty: qty });//add into the cart array 
+    cart.push({ id: part.id, name: part.Name, qty: qty });//
     showMsg(qty + " " + part.Name + " added to cart", "green");
-    qtyBox.value = ""; //clear the input box after adding to cart
+    qtyBox.value = ""; //
     showCart();
 }
 
 function showCart()
 {
-    cartItems.innerHTML="";//clear the cartItems before adding new items
+    cartItems.innerHTML="";//
 
     for(let i=0;i<cart.length;i++)
     {
@@ -139,13 +177,14 @@ function showCart()
 
 requestBtn.onclick=function()
 {
-    const name=userName.value.trim();
-
-    if(name==="")
+    // 
+    // 
+    if(currentUser===null)
     {
-        showMsg("Please enter your name","red");
+        showMsg("Please wait, still checking your login","red");
         return;
     }
+    const name=getName();
 
     if(cart.length===0)
     {
@@ -158,6 +197,7 @@ requestBtn.onclick=function()
         addDoc(requestRef,
             {
                 studentName: name,
+                studentUid: currentUser.uid, // 
                 partId: cart[i].id,
                 partName: cart[i].name,
                 qty: cart[i].qty,
