@@ -51,4 +51,4 @@ onAuthStateChanged(auth,
             window.location.href = "user.html";
         }
     }
-);
+)
