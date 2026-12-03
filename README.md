@@ -52,3 +52,16 @@ The interface is kept clean and easy on the eyes, with a soft off-white theme, c
 | **Datasets** | None. No ML model or external dataset is used |
 | **Version Control** | Git & GitHub |
 | **Tools** | VS Code, Live Server |
+
+## 5. Features Provided by the Web app
+
+Login and security
+User (member) panel
+Admin panel
+Shared real-time data
+Borrow & Return, Shared Data, search by name, add, delete and list parts.
+Bonus: Login & Roles.
+Search Filter
+
+## The Twist
+Marks Dates and highlights over due
